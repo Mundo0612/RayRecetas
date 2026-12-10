@@ -98,7 +98,7 @@ interface Store {
   setSuggestion: (recipeId: string, kind: ItemKind, itemId: string, status: SuggestionStatus) => void
   editWords: (recipeId: string, kind: ItemKind, itemId: string, words: string) => void
   renameDish: (recipeId: string, dish: string) => void
-  createDraft: (recordingUrl?: string) => string
+  createDraft: (opts?: { recordingUrl?: string; from?: string; durationSec?: number }) => string
   saveRecipe: (recipeId: string) => void
   recordingFor: (recipeId: string) => string | undefined
 
@@ -188,12 +188,13 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     [updateItem],
   )
 
-  // Mom has the final word: once she rewrites a line, the old suggestion
+  // Only she can change her words. The first version is kept in `original`.
+  // Once she rewrites a line, the old suggestion
   // (based on words she no longer uses) and the "unsure" flag go away.
   const editWords: Store['editWords'] = useCallback(
     (recipeId, kind, itemId, words) =>
       updateItem(recipeId, kind, itemId, (i) =>
-        i.words === words ? i : { ...i, words, suggestion: undefined, unsure: false },
+        i.words === words ? i : { ...i, words, original: i.original ?? i.words, suggestion: undefined, unsure: false },
       ),
     [updateItem],
   )
@@ -203,9 +204,11 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     [updateRecipe],
   )
 
-  const createDraft = useCallback((recordingUrl?: string) => {
+  const createDraft = useCallback((opts: { recordingUrl?: string; from?: string; durationSec?: number } = {}) => {
+    const { recordingUrl, from, durationSec } = opts
     const id = `grabada-${Date.now()}`
-    const draft: Recipe = { ...clone(recordedDraft), id }
+    // The recipe always stays in the name of the person who cooks it.
+    const draft: Recipe = { ...clone(recordedDraft), id, from: from?.trim() || recordedDraft.from, durationSec }
     draft.ingredients.forEach((i) => (i.id = `${id}-${i.id}`))
     draft.steps.forEach((s) => (s.id = `${id}-${s.id}`))
     setData((d) => ({ ...d, recipes: [...d.recipes.filter((r) => !r.draft), draft] }))

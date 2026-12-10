@@ -26,7 +26,8 @@ Open http://localhost:5173 in Chrome. The app shows inside a 390 × 844 phone fr
   - 03 · Prototype · Receta: the designed Recipe screen
   - 04 · Guidelines: the spec below, in a labeled frame
   - 05 · AI Build + Stress test: screenshots and the written comparison
-- **Guidelines:** [`guidelines.md`](guidelines.md) is v2, the current version. Round 1 is kept in [`design-system/guidelines.v1.md`](design-system/guidelines.v1.md).
+- **Guidelines:** [`guidelines.md`](guidelines.md) is v3, the current version, updated after the Round 2 usability test. Earlier versions are kept in [`design-system/guidelines.v1.md`](design-system/guidelines.v1.md) and [`design-system/guidelines.v2.md`](design-system/guidelines.v2.md).
+  - Round 3 of the recording flow is on the Figma page "12.1 · Round 3 Prototype".
 
 ### AI build test
 

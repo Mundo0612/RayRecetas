@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recetas de Familia · Full case study · Ray Solis</title>
+<meta name="description" content="The full process behind Recetas de Familia: generative research, three prototype rounds, a design system, a usability test plan and the round 3 redesign.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Nunito+Sans:ital,wght@0,400;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="name" href="./">← Short version</a>
+    <nav><a href="/">Try the prototype</a></nav>
+  </header>
+
+  <article class="full">
+    <p class="kicker">Full case study</p>
+    <h1>Recetas de Familia</h1>
+    <p class="lead" style="margin-top:1rem">The whole process, for anyone who wants the detail behind the short version: research, three prototype rounds, the design system, the test plan and what changed.</p>
+
+    <div class="table-scroll"><table>
+      <tr><th>Role</th><th>Timeline</th><th>Tools</th><th>Deliverables</th></tr>
+      <tr><td>Solo: research, UX, UI, prototyping, front-end</td><td>Fall 2026, one semester</td><td>Figma (variables, components, prototyping), React + TypeScript + Tailwind, Claude for AI-assisted builds</td><td>Coded prototype, Figma design system, guidelines.md, test plan, three prototype rounds</td></tr>
+    </table></div>
+
+    <nav class="toc" aria-label="Contents"><strong>Contents</strong>
+      <ol>
+        <li><a href="#research">Generative research</a></li>
+        <li><a href="#pivot">From research to Recetas</a></li>
+        <li><a href="#round1">Round 1: the coded prototype</a></li>
+        <li><a href="#system">Design system and the AI build test</a></li>
+        <li><a href="#plan">Round 2 test plan</a></li>
+        <li><a href="#pilot">Round 2 pilot and synthesis</a></li>
+        <li><a href="#round3">Round 3 redesign</a></li>
+        <li><a href="#rules">Design rules, version 3</a></li>
+        <li><a href="#next">Lessons and next steps</a></li>
+      </ol>
+    </nav>
+
+    <section id="research">
+      <p class="kicker">1 · Generative research</p>
+      <h2>How do families decide what to cook?</h2>
+      <p>I started broad, with interviews about the moment between “what’s for dinner?” and sitting down to eat. I interviewed three people in the Rio Grande Valley (P01–P03), coded the transcripts and grouped 14 codes into patterns.</p>
+      <ul>
+        <li><strong>The freezer sets the menu,</strong> and once meat is thawed, a decision is forced.</li>
+        <li><strong>Plenty of ideas, little follow-through:</strong> recipes saved from TikTok rarely become dinner.</li>
+        <li><strong>A rotation the kids hold in place:</strong> the same go-to meals keep coming back.</li>
+        <li><strong>Comfort food from memory:</strong> under stress, people cook what they grew up eating.</li>
+      </ul>
+      <blockquote>“I’ll do like potatoes and egg with sausage… because we had that growing up.” (P01)</blockquote>
+      <p>Limits I named at the time: only three participants, two from the same household.</p>
+    </section>
+
+    <section id="pivot">
+      <p class="kicker">2 · From research to Recetas</p>
+      <h2>From “what’s for dinner” to “how does mom make it”</h2>
+      <p><span class="todo">[Ray: 2–3 sentences on why you moved from the dinner-decision research to recording family recipes. What did you notice, and what did you decide?]</span></p>
+      <p>The concept: the recipe holder (mom, tía, abuela) records a dish by cooking and talking. The app writes down what she says, in her words, and her grown kids cook from it in Spanish or English. AI helps only with suggestions she can accept or ignore.</p>
+    </section>
+
+    <section id="round1">
+      <p class="kicker">3 · Round 1</p>
+      <h2>A coded prototype, tested with real people</h2>
+      <p>I built a clickable React prototype with seven screens: home, record, review, recipe, cook mode, ask mom a question, and family. It had real Spanish and English and sample family recipes. Testers, a mix that included a mom, liked the concept. The recording flow confused them.</p>
+      <p>Looking back at that recording screen, five design choices likely caused it:</p>
+      <ol>
+        <li>One button did both Start and Stop, and there was no pause.</li>
+        <li>The only status was a small “Escuchando…” line.</li>
+        <li>Nothing showed what the app was hearing.</li>
+        <li>“Procesando…” didn’t say whether the recording was safe.</li>
+        <li>Stopping dropped her straight into a full review with suggestions.</li>
+      </ol>
+      <p><span class="todo">[Ray: add 1–2 real quotes or observations from round 1.]</span></p>
+    </section>
+
+    <section id="system">
+      <p class="kicker">4 · Design system</p>
+      <h2>A system an AI could build from, then a stress test</h2>
+      <p>I turned the prototype into a Figma design system: semantic color variables, a 4px spacing scale, text styles (Fraunces for dish names, Nunito Sans for everything else), and components (Button with five states, Feedback, Suggestion, Language toggle, Checkbox). I also wrote <code>guidelines.md</code>, a plain-language spec with 12 rules, such as “her words are sacred” and “one Primary button per screen.”</p>
+      <p>To test whether the system was clear, I had an AI build pages from only the Figma file and the guidelines. It rebuilt the designed recipe page well. On a page I had never designed (a shopping list), it stacked six AI suggestions, invented its own checkbox, and exposed a contradiction about when to quote her words. I fixed the system, not the page: a Checkbox component, five missing variables, and written limits (at most two open suggestions, when to quote, and that “al gusto” is an instruction, not uncertainty). The second build followed all of it.</p>
+    </section>
+
+    <section id="plan">
+      <p class="kicker">5 · Round 2 test plan</p>
+      <h2>Diagnosis: usability testing</h2>
+      <p>The concept held up in round 1, so re-testing the problem or the solution would re-test what I already knew. The open question was narrow: <strong>can a recipe holder start, pause, finish and save a recording without help, and does she trust her words were kept?</strong></p>
+      <p>The round 2 prototype was scoped to match. Scope was narrow (recording only), visuals high (the real design system), functionality low (no real microphone or AI), interaction medium (every button on the path works), and content high (real Spanish and her own words).</p>
+      <h3>Failure signals, written before testing</h3>
+      <div class="table-scroll"><table>
+        <tr><th>ID</th><th>Signal</th><th>Fails if…</th></tr>
+        <tr><td>F1</td><td>Can’t start</td><td>2+ of 5 can’t reach the recording screen within 30 s, or ask for help</td></tr>
+        <tr><td>F2</td><td>Can’t tell it’s recording</td><td>2+ answer the glance question wrong, or aren’t sure</td></tr>
+        <tr><td>F3</td><td>Interruption ends it</td><td>2+ end instead of pausing, or can’t resume</td></tr>
+        <tr><td>F4</td><td>Ending is risky or hidden</td><td>Any accidental end, or 2+ can’t find how to finish</td></tr>
+        <tr><td>F5</td><td>Doesn’t trust the result</td><td>2+ think her words changed, or don’t know it’s saved</td></tr>
+        <tr><td>F6</td><td>Still feels hard</td><td>Average ease below 5 of 7 on any task</td></tr>
+      </table></div>
+      <p>Tasks were written as kitchen situations in Spanish, avoiding the words on the buttons: start a recording for frijoles a la charra, check from across the table whether it’s recording, step away when someone knocks, finish, then say what happened to your words.</p>
+    </section>
+
+    <section id="pilot">
+      <p class="kicker">6 · Round 2 pilot</p>
+      <h2>Starting worked. Trust didn’t.</h2>
+      <p class="note">Round 2 was a <strong>simulated pilot</strong>: five generated participant profiles answered the bilingual test survey. I used it to stress-test the plan and practice the synthesis, not as evidence from real users. With two weeks left in the semester, real sessions became the first next step.</p>
+      <p>Result against the plan: F1 and F2 passed. F3, F4 and F5 failed, and F6 failed on the interruption task (average ease 4.6 of 7).</p>
+      <div class="table-scroll"><table>
+        <tr><th>Type</th><th>Reach</th><th>Impact</th><th>Next</th><th>Finding</th></tr>
+        <tr><td>Interface</td><td>2/5</td><td>Blocking</td><td>Fix</td><td>Pause and Finish confused: one tapped “I’m done” to pause and lost the recipe. Heuristics: error prevention, user control.</td></tr>
+        <tr><td>Interface</td><td>3/5</td><td>Serious</td><td>Fix</td><td>Didn’t know the recording was saved while the app was writing. Heuristic: visibility of system status.</td></tr>
+        <tr><td>Interface</td><td>3/5</td><td>Serious</td><td>Fix</td><td>Hard to resume after pausing. Heuristic: recognition rather than recall.</td></tr>
+        <tr><td>Interface</td><td>2/5</td><td>Serious</td><td>Fix</td><td>Unclear who can see the recipe. Heuristic: visibility of system status.</td></tr>
+        <tr><td>Interface</td><td>1/5</td><td>Serious</td><td>Question</td><td>The least phone-confident recipe holder struggled throughout: small text, screens that changed on their own.</td></tr>
+        <tr><td>Concept</td><td>4/5</td><td>Moderate</td><td>Question</td><td>Wanted to fix amounts, spelling or step order before the family saw it, but the design allowed no edits.</td></tr>
+        <tr><td>Concept</td><td>1/5</td><td>Deep</td><td>Question</td><td>Believed the app changed the words; likely read a suggestion as an edit.</td></tr>
+        <tr><td>Concept</td><td>1/5</td><td>Moderate</td><td>Question</td><td>Would record with a helper (a nephew), so the user may be a pair.</td></tr>
+        <tr><td>Concept</td><td>1/5</td><td>Peripheral</td><td>Ambiguous</td><td>Sharing on WhatsApp vs. family-only.</td></tr>
+        <tr><td>Noise</td><td>–</td><td>–</td><td>–</td><td>Feature wishes (photos, tags, undo), prior exposure to round 1, self-report gaps.</td></tr>
+      </table></div>
+    </section>
+
+    <section id="round3">
+      <p class="kicker">7 · Round 3</p>
+      <h2>Every high-impact, low-effort fix, made</h2>
+      <p>Most findings were serious or blocking interface problems I could fix in Figma within a day, which is the “definitely fix” corner of impact vs. effort. The concept questions became a new screen and a new rule.</p>
+      <div class="table-scroll"><table>
+        <tr><th>Finding</th><th>Change</th></tr>
+        <tr><td>Pause vs. Finish</td><td>Pause is a 112 px round button at the bottom center. Terminar is a small pill in the top corner. The confirm sheet’s main button is “No, seguir grabando.”</td></tr>
+        <tr><td>Saved?</td><td>“Guardado · 3:42” chip while recording. “Su receta está guardada.” is the first screen after stopping.</td></tr>
+        <tr><td>Resume</td><td>The paused screen names the dish and “3:42 guardados.” Seguir grabando sits in the exact spot Pause was.</td></tr>
+        <tr><td>Who sees it</td><td>“Lo verán: Dani, Marcos y Sofi” and “Solo su familia. No es público,” shown before saving.</td></tr>
+        <tr><td>Low confidence</td><td>No screen changes on its own.</td></tr>
+        <tr><td>Fix before family</td><td>“Corregir” on every line, with a correction sheet. The original recording is kept.</td></tr>
+        <tr><td>“It changed my words”</td><td>“Esto es exactamente lo que usted dijo.” Suggestions sit under their own line and say nothing changes until she taps Aplicar.</td></tr>
+        <tr><td>Helper</td><td>New “¿Quién va a grabar?” step. The recipe stays in her name.</td></tr>
+      </table></div>
+      <div class="quad">
+        <figure><div class="phone"><img src="img/r3-who.png" alt="Who is recording screen" loading="lazy" width="390" height="844"></div><figcaption>Who’s recording</figcaption></figure>
+        <figure><div class="phone"><img src="img/r3-recording.png" alt="Recording screen" loading="lazy" width="390" height="844"></div><figcaption>Recording</figcaption></figure>
+        <figure><div class="phone"><img src="img/r3-review.png" alt="Review with Corregir" loading="lazy" width="390" height="844"></div><figcaption>Review</figcaption></figure>
+        <figure><div class="phone"><img src="img/r3-done.png" alt="Recipe saved, with who can see it" loading="lazy" width="390" height="844"></div><figcaption>Saved, and who sees it</figcaption></figure>
+      </div>
+    </section>
+
+    <section id="rules">
+      <p class="kicker">8 · Design rules, version 3</p>
+      <h2>The testing changed the rules, not just the screens</h2>
+      <ul>
+        <li><strong>Rule 6, before:</strong> “Her words are sacred. Never translate, correct, or rewrite them.” <strong>After:</strong> “Only she can change her words. The app never does, and the original recording is always kept.”</li>
+        <li><strong>Rule 7:</strong> each suggestion sits directly under the line it’s about and says her recipe doesn’t change unless she taps Aplicar.</li>
+        <li><strong>New rule 13:</strong> recording must never lose her work, and must always look like it won’t. Pause and Finish never look alike, ending asks first, saving is always visible, and no screen changes on its own.</li>
+      </ul>
+    </section>
+
+    <section id="next">
+      <p class="kicker">9 · Lessons and next steps</p>
+      <h2>What I’d do differently, and what’s next</h2>
+      <ul>
+        <li><strong>Lesson:</strong> a polished prototype can hide problems, because people blame themselves instead of the design. Next time I’d say “I didn’t design this” at the start of every session.</li>
+        <li><strong>Lesson:</strong> a “never” rule protected the wrong thing. Her ownership of the recipe matters more than freezing her first take.</li>
+        <li><strong>Next:</strong> five moderated sessions of round 3 with recipe holders aged 60+, against the same F1–F6, including sessions with a grandchild helping.</li>
+        <li><strong>Next:</strong> if recording passes, test the other half, a grown kid cooking from mom’s recipe in cook mode.</li>
+      </ul>
+      <div class="btns">
+        <a class="btn primary" href="/">Try the prototype</a>
+        <a class="btn" href="./">Back to the short version</a>
+      </div>
+    </section>
+  </article>
+
+  <footer class="site">Ray Solis · Recetas de Familia · Fall 2026</footer>
+</div>
+</body>
+</html>

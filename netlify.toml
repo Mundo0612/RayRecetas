@@ -1,0 +1,9 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# The case study lives at /case-study/ (copied from public/ by Vite).
+[[redirects]]
+  from = "/case-study"
+  to = "/case-study/"
+  status = 301

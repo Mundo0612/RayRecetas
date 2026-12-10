@@ -216,7 +216,9 @@ export function SuggestionChip({
         {t.suggestion}
       </div>
       <p className="mt-1 text-body font-bold text-ink">{value}</p>
-      <p className="text-caption text-ink-soft">{t.basedOn(suggestion.basedOn)}</p>
+      <p className="text-caption text-ink-soft">
+        {t.basedOn(suggestion.basedOn)}. {t.noChange}
+      </p>
       <div className="mt-2 flex gap-2">
         <Button variant="green" icon="check" onClick={() => onChange?.('applied')} className="flex-1">
           {t.apply}

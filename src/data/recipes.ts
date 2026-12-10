@@ -31,6 +31,8 @@ export interface Ingredient {
   suggestion?: Suggestion
   /** The app could not estimate this amount — it says so instead of guessing */
   unsure?: boolean
+  /** What she first said, kept when she corrects the line herself */
+  original?: string
 }
 
 export interface Step {
@@ -38,6 +40,8 @@ export interface Step {
   words: string
   suggestion?: Suggestion
   unsure?: boolean
+  /** What she first said, kept when she corrects the line herself */
+  original?: string
   /** A short default question for "Preguntarle a Mamá" */
   askHint: string
   /** Mock reply she sends back when asked (prototype only) */
@@ -59,6 +63,8 @@ export interface Recipe {
   steps: Step[]
   /** True while a fresh recording is waiting for her review */
   draft?: boolean
+  /** Length of the recording, in seconds */
+  durationSec?: number
 }
 
 export interface FamilyMember {
