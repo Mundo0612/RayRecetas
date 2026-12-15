@@ -21,11 +21,11 @@ A family cookbook where mom, tía, or abuela records her everyday dishes by talk
 11. Layout is a single column, 390 wide, on `surface/page`. Content groups sit on `surface/card` cards with `border/default` and `radius/card`; rows inside a card are divided by a 1px `border/default` line. Section labels use `label/section` in `text/accent`.
 12. Lists the cook works through use the `Checkbox` component. Checked items never get strikethrough; add a status line in `label/chip` instead. Progress is a `heading/subtitle` count ("3 de 13") over an 8px bar: `surface/sunken` track, `action/secondary` fill, `radius/full`.
 13. Recording must never lose her work, and must always look like it won't.
-
-Class prototype honesty: anything simulated says so. Recording always produces the sample recipe, so the tips screen and the review screen show `Feedback message / Info` "Receta de práctica." with a plain explanation. Automatic replies carry an "Respuesta de ejemplo" tag next to her name (Ask sheet and cook-mode notes).
     - Pause and finish never look alike. Pausar and Seguir grabando are one big round control (112 × 112, `radius/full`) in the same spot at the bottom center. Terminar is a small outlined pill (44 tall, check icon) in the top-left corner, away from the thumb.
     - Ending always asks first, in a sheet whose Primary is the safe choice ("No, seguir grabando") and which shows what's already saved ("3:42 grabados. Todo está guardado.").
     - Saving is always visible: a "Guardado · 3:42" chip (`surface/her-words`, check icon in `feedback/success`) while recording, "3:42 guardados" while paused, and "Su receta está guardada." as the first thing she sees after finishing, before any processing.
     - The paused screen names the dish.
     - Screens never change on their own; she moves on with a tap.
     - Before she saves, show who will see the recipe (names with initials and "Cambiar") and "Solo su familia. No es público."
+
+Class prototype honesty: anything simulated says so. Recording always produces the sample recipe, so the tips screen and the review screen show `Feedback message / Info` "Receta de práctica." with a plain explanation. Automatic replies carry an "Respuesta de ejemplo" tag next to her name (Ask sheet and cook-mode notes).
