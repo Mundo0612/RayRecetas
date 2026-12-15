@@ -417,7 +417,7 @@ export const recipes: Recipe[] = [
       { id: 'bp-i7', words: 'jugo de naranja', en: 'orange juice' },
       { id: 'bp-i8', words: 'caldo de pollo', en: 'chicken broth' },
       { id: 'bp-i9', words: 'butter' },
-      { id: 'bp-i10', words: 'unas ojas de maguey', en: 'some maguey leaves' },
+      { id: 'bp-i10', words: 'unas ojas de maguey', en: 'some maguey (agave) leaves' },
       { id: 'bp-i11', words: 'una bolsa de horno', en: 'an oven bag' },
     ],
     steps: [
@@ -432,7 +432,7 @@ export const recipes: Recipe[] = [
       {
         id: 'bp-s2',
         words: 'En una vaporera unas ojas de maguey, cuemadas para que esten suavecitas y van a brasar el pavo entero.',
-        en: 'In a steamer, some maguey leaves, charred so they get soft, and they wrap the whole turkey.',
+        en: 'In a steamer, some maguey (agave) leaves, charred so they get soft, and they wrap around the whole turkey.',
         askHint: '¿Para qué las ojas de maguey?',
         mockReply: 'Cuemadas para que esten suavecitas y van a brasar el pavo entero.',
         mockReplyEn: 'Charred so they get soft, and they wrap the whole turkey.',
