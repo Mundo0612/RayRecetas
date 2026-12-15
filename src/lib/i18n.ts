@@ -78,6 +78,21 @@ const es = {
   reviewForHolder: (n: string) => `Revisar (para ${n})`,
   stepsPreview: (n: number) => `${n} pasos, uno por pantalla`,
 
+  // Share
+  share: 'Compartir',
+  shareTitle: 'Compartir la receta',
+  shareNow: 'Compartir',
+  saveImage: 'Guardar imagen',
+  makingCard: 'Haciendo la tarjeta…',
+  cardAlt: (d: string) => `Tarjeta de la receta ${d}`,
+  moreIngredients: (n: number) => (n === 1 ? 'y 1 ingrediente más' : `y ${n} ingredientes más`),
+  sharePublicLead: 'Esto puede ser público.',
+  sharePublic: (n: string) => `Solo se comparte esta tarjeta. Pídale permiso a ${n} antes de publicarla.`,
+  sharedLead: 'Listo.',
+  shared: 'La tarjeta se compartió.',
+  cardSavedLead: 'Imagen guardada.',
+  cardSaved: 'Súbala a Instagram o donde quiera. El texto quedó copiado.',
+
   // Cook
   cookTitle: 'Cocinar',
   stepOf: (a: number, b: number) => `Paso ${a} de ${b}`,
@@ -269,6 +284,20 @@ const en: Strings = {
   cookNow: 'Cook now',
   reviewForHolder: (n) => `Review (for ${n})`,
   stepsPreview: (n) => `${n} steps, one per screen`,
+
+  share: 'Share',
+  shareTitle: 'Share the recipe',
+  shareNow: 'Share',
+  saveImage: 'Save image',
+  makingCard: 'Making the card…',
+  cardAlt: (d) => `Recipe card for ${d}`,
+  moreIngredients: (n) => (n === 1 ? 'and 1 more ingredient' : `and ${n} more ingredients`),
+  sharePublicLead: 'This may be public.',
+  sharePublic: (n) => `Only this card is shared. Ask ${n} before you post it.`,
+  sharedLead: 'Done.',
+  shared: 'The card was shared.',
+  cardSavedLead: 'Image saved.',
+  cardSaved: 'Post it to Instagram or anywhere. The caption is copied.',
 
   cookTitle: 'Cook',
   stepOf: (a, b) => `Step ${a} of ${b}`,

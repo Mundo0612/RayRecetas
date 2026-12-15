@@ -10,11 +10,14 @@ import {
   SuggestionChip,
   UnsureNotice,
 } from '../components/ui'
+import { useState } from 'react'
 import { useStore } from '../lib/store'
+import { ShareSheet } from './ShareSheet'
 
 export function RecipeDetail({ id }: { id: string }) {
   const { t, getRecipe, go, back } = useStore()
   const recipe = getRecipe(id)
+  const [shareOpen, setShareOpen] = useState(false)
   if (!recipe) return null
 
   return (
@@ -84,6 +87,10 @@ export function RecipeDetail({ id }: { id: string }) {
           >
             {t.reviewForHolder(recipe.from)}
           </Button>
+
+          <Button variant="secondary" icon="share" className="mt-3 w-full" onClick={() => setShareOpen(true)}>
+            {t.share}
+          </Button>
         </div>
       </div>
 
@@ -92,6 +99,8 @@ export function RecipeDetail({ id }: { id: string }) {
           {t.cookNow}
         </Button>
       </footer>
+
+      {shareOpen && <ShareSheet recipe={recipe} onClose={() => setShareOpen(false)} />}
     </div>
   )
 }
