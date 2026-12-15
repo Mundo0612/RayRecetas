@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import type { Ingredient, Step } from '../data/recipes'
+import { isPracticeRecipe, type Ingredient, type Step } from '../data/recipes'
 import { Icon } from '../components/Icon'
 import { Button, Feedback, HerWords, LangToggle, SectionLabel, Sheet, SuggestionChip, TopBar, UnsureNotice } from '../components/ui'
 import { useStore } from '../lib/store'
@@ -162,6 +162,12 @@ export function Review({ id }: { id: string }) {
             {t.reviewLeadSub}
           </p>
         </div>
+
+        {isPracticeRecipe(recipe) && (
+          <Feedback kind="info" lead={t.practiceLead} className="mt-4">
+            {t.practiceReview}
+          </Feedback>
+        )}
 
         <h2 className="mt-5 font-display text-display font-semibold">{recipe.dish}</h2>
         <p className="mt-1 text-small font-bold text-terracotta-dark">

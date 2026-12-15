@@ -464,6 +464,9 @@ export const recipes: Recipe[] = [
  * What the app "hears" from a new recording. In the prototype every recording
  * produces this draft so the Review screen always has something realistic.
  */
+/** Recordings in the class prototype always become this sample recipe (labelled as practice). */
+export const isPracticeRecipe = (r: Pick<Recipe, 'id'>) => r.id.startsWith('grabada-')
+
 export const recordedDraft: Omit<Recipe, 'id'> = {
   dish: 'Frijoles a la charra',
   from: 'Mamá Lupe',

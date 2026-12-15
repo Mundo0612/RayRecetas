@@ -48,7 +48,10 @@ export function AskSheet({ recipe, stepIndex, onClose }: { recipe: Recipe; stepI
               </p>
               {n.reply ? (
                 <div className="mr-auto max-w-4/5 rounded-card rounded-bl-chip bg-yellow-soft px-4 py-2">
-                  <p className="text-caption font-extrabold text-terracotta-dark">{recipe.from}</p>
+                  <p className="text-caption font-extrabold text-terracotta-dark">
+                    {recipe.from}
+                    {n.reply === step.mockReply && <span className="ml-2 rounded-full bg-cream-deep px-2 py-0.5 text-caption font-bold normal-case tracking-normal text-ink-soft">{t.exampleReply}</span>}
+                  </p>
                   <HerWords>{n.reply}</HerWords>
                   {n.reply === step.mockReply && <EnglishAid text={step.mockReplyEn} />}
                 </div>

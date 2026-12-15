@@ -31,6 +31,10 @@ const es = {
   micDeniedLead: 'Sin micrófono.',
   micDenied: 'Seguimos con una grabación de práctica.',
   practiceMode: 'Grabación de práctica',
+  practiceLead: 'Receta de práctica.',
+  practiceBefore: (d: string) => `En esta versión de clase, la app siempre muestra una receta de ejemplo (${d}), diga lo que diga.`,
+  practiceReview: 'Esta es una receta de ejemplo, no lo que usted grabó. Su grabación sí es suya.',
+  exampleReply: 'Respuesta de ejemplo',
 
   // Review
   reviewTitle: 'Revisar',
@@ -242,6 +246,10 @@ const en: Strings = {
   micDeniedLead: 'No microphone.',
   micDenied: 'We’ll continue with a practice recording.',
   practiceMode: 'Practice recording',
+  practiceLead: 'Practice recipe.',
+  practiceBefore: (d) => `In this class version, the app always shows a sample recipe (${d}), whatever you say.`,
+  practiceReview: 'This is a sample recipe, not what you recorded. The recording is yours.',
+  exampleReply: 'Example reply',
 
   reviewTitle: 'Review',
   reviewIntroLead: 'Here’s what we heard.',

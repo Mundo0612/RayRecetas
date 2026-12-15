@@ -237,6 +237,9 @@ export function Record() {
         <div className="scrollbar-none flex flex-1 flex-col gap-5 overflow-y-auto px-5 pb-6 pt-2">
           <h2 className="font-display text-display font-semibold">{t.tipsTitle}</h2>
           <p className="text-body text-ink-soft">{t.tipsIntro}</p>
+          <Feedback kind="info" lead={t.practiceLead}>
+            {t.practiceBefore(recordedDraft.dish)}
+          </Feedback>
           <ol className="flex flex-col gap-4 rounded-card border border-line bg-paper p-5 shadow-card">
             {[t.tip1, t.tip2, t.tip3].map((tip, i) => (
               <li key={i} className="flex gap-3">

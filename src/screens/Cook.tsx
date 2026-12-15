@@ -125,6 +125,7 @@ export function Cook({ id, step }: { id: string; step: number }) {
                     <p className="mt-2 flex items-center gap-1.5 text-caption font-extrabold uppercase tracking-wide text-green">
                       <Icon name="chat" className="size-4" />
                       {t.noteFrom(recipe.from)}
+                      {n.reply === current.mockReply && <span className="ml-2 rounded-full bg-cream-deep px-2 py-0.5 text-caption font-bold normal-case tracking-normal text-ink-soft">{t.exampleReply}</span>}
                     </p>
                     <HerWords>{n.reply}</HerWords>
                     {n.reply === current.mockReply && <EnglishAid text={current.mockReplyEn} />}
