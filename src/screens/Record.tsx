@@ -250,7 +250,7 @@ export function Record() {
               </li>
             ))}
           </ol>
-          <Feedback kind="success" lead={t.tipsSavedLead}>
+          <Feedback kind="info" lead={t.tipsSavedLead}>
             {t.tipsSaved}
           </Feedback>
         </div>
