@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import type { Recipe } from '../data/recipes'
 import { Icon } from '../components/Icon'
-import { Button, Feedback, HerWords, Sheet } from '../components/ui'
+import { Button, EnglishAid, Feedback, HerWords, Sheet } from '../components/ui'
 import { useStore } from '../lib/store'
 
 /** Message sheet tied to the current step. Replies are saved as notes on that step. */
@@ -36,6 +36,7 @@ export function AskSheet({ recipe, stepIndex, onClose }: { recipe: Recipe; stepI
     >
       <div className="rounded-chip bg-paper p-3 text-small text-ink-soft">
         <HerWords>{step.words}</HerWords>
+        {!step.original && <EnglishAid text={step.en} />}
       </div>
 
       {mine.length > 0 && (
@@ -49,6 +50,7 @@ export function AskSheet({ recipe, stepIndex, onClose }: { recipe: Recipe; stepI
                 <div className="mr-auto max-w-4/5 rounded-card rounded-bl-chip bg-yellow-soft px-4 py-2">
                   <p className="text-caption font-extrabold text-terracotta-dark">{recipe.from}</p>
                   <HerWords>{n.reply}</HerWords>
+                  {n.reply === step.mockReply && <EnglishAid text={step.mockReplyEn} />}
                 </div>
               ) : (
                 <p className="mr-auto rounded-card bg-cream-deep px-4 py-2 text-small italic text-ink-soft">

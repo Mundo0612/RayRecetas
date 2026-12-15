@@ -252,6 +252,18 @@ export function HerWords({ children, size = 'body' }: { children: ReactNode; siz
   )
 }
 
+/* ---------- English aid: under her words, English mode only (guidelines rule 6) ---------- */
+
+export function EnglishAid({ text, className = 'mt-1 text-small' }: { text?: string; className?: string }) {
+  const { t, lang } = useStore()
+  if (lang !== 'en' || !text) return null
+  return (
+    <p className={`${className} text-ink-soft`}>
+      <span className="font-bold">{t.inEnglish}:</span> {text}
+    </p>
+  )
+}
+
 /* ---------- Editable line (Review): mom can rewrite anything ---------- */
 
 export function EditableLine({

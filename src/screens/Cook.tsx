@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Icon } from '../components/Icon'
-import { Button, HerWords, IconButton, LangToggle, SuggestionChip, UnsureNotice } from '../components/ui'
+import { Button, EnglishAid, HerWords, IconButton, LangToggle, SuggestionChip, UnsureNotice } from '../components/ui'
 import { useStore } from '../lib/store'
 import { AskSheet } from './AskSheet'
 
@@ -89,6 +89,8 @@ export function Cook({ id, step }: { id: string; step: number }) {
 
       <div key={step} className="scrollbar-none flex-1 animate-fade-in overflow-y-auto px-5 pb-4 pt-6">
         <HerWords size="step">{current.words}</HerWords>
+        {/* English aid: English mode only, under her words, hidden once she corrects the step */}
+        {!current.original && <EnglishAid text={current.en} className="mt-3 text-body" />}
 
         {current.suggestion && <SuggestionChip suggestion={current.suggestion} compact />}
         {current.unsure && <UnsureNotice holder={recipe.from} />}
@@ -125,6 +127,7 @@ export function Cook({ id, step }: { id: string; step: number }) {
                       {t.noteFrom(recipe.from)}
                     </p>
                     <HerWords>{n.reply}</HerWords>
+                    {n.reply === current.mockReply && <EnglishAid text={current.mockReplyEn} />}
                   </>
                 ) : (
                   <p className="mt-2 text-small italic text-ink-soft">{t.typing(recipe.from)}</p>

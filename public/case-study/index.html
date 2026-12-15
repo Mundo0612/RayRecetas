@@ -20,9 +20,9 @@
   <main>
     <div class="hero">
       <div>
-        <p class="kicker">Case study · Mobile app · Fall 2026</p>
+        <p class="kicker">Case study · Mobile app · Fall 2026 · Solo project</p>
         <h1>Mom’s recipes, in her own words.</h1>
-        <p class="lead" style="margin-top:1rem">Recetas de Familia lets a mom, tía or abuela record her everyday dishes just by talking while she cooks. Her grown kids cook from it at home, in her words, in Spanish or English.</p>
+        <p class="lead" style="margin-top:1rem">Recetas de Familia lets a mom, tía or abuela record her everyday dishes just by talking while she cooks. Her grown kids cook from it at home, in her words.</p>
         <ul class="stats">
           <li><b>3 rounds</b>of prototypes, each built to answer one question</li>
           <li><b>6 failure signals</b>written down before testing, not after</li>
@@ -36,39 +36,25 @@
       <div>
         <p class="kicker">The problem</p>
         <h2>Family recipes live in one person’s head.</h2>
-        <p>Abuela doesn’t measure. She cooks by feel, and when her kids ask for a recipe she has to repeat it every time. My early interviews about how families decide what to cook kept circling back to food from memory: the dishes people grew up with. <span class="todo">[Ray: one sentence on how this became Recetas de Familia.]</span></p>
-        <p>The idea: she cooks and talks, the app writes it down, and the family cooks from it, without anyone typing a recipe.</p>
+        <p>Abuela cooks by feel, and repeats each recipe every time someone asks. My dinner research pointed to something every household has, recipes that only live in one person’s head, along with the good times around them. In round 1, testers loved the idea, then got lost recording: one button started and stopped, with no pause and only a small “Escuchando…” to show it was working.</p>
       </div>
-      <div class="media"><div class="phone"><img src="img/r3-who.png" alt="‘Who is going to record?’ screen with two options: my own recipe, or helping someone like Mamá Lupe." width="390" height="844"></div></div>
+      <div class="media"><div class="phone"><img src="img/r1-recording.png" alt="Round 1 recording screen: a small ‘Escuchando…’ line and one big Terminar button that both started and stopped." width="390" height="844"></div><figcaption>Round 1: one button to start and stop.</figcaption></div>
     </section>
 
     <section class="block flip">
       <div>
-        <p class="kicker">Round 1 · the tension</p>
-        <h2>They loved the idea. Then they got lost recording.</h2>
-        <p>Testers, including a mom, understood the concept right away. The trouble was the one flow the recipe holder can’t skip: recording. One button both started and stopped, there was no pause, and the only status was a small “Escuchando…” line.</p>
-        <p>Because the concept held up, the next round was a usability test of the recording flow only, with six failure signals set before testing.</p>
+        <p class="kicker">Round 2 pilot</p>
+        <h2>Starting worked. Trust didn’t.</h2>
+        <p>I wrote six failure signals before testing. Starting and telling it was recording passed. Pausing, finishing and knowing it was saved failed: one tester tapped Finish to pause and lost the recipe. The problem moved from “where do I tap?” to “can I trust it?”</p>
+        <p class="note">Round 2 was a simulated pilot to stress-test the plan. Real sessions are the first next step.</p>
       </div>
-      <div class="media"><div class="phone"><img src="img/r2-recording.png" alt="Round 2 recording screen: Pausar and Ya terminé are two same-size buttons stacked at the bottom." width="390" height="844"></div><figcaption>Round 2’s first fix split Pause and Finish into two buttons, but stacked and nearly identical.</figcaption></div>
+      <div class="media"><div class="phone"><img src="img/r2-recording.png" alt="Round 2 recording screen: Pausar and Ya terminé are two same-size buttons stacked at the bottom." width="390" height="844"></div><figcaption>Pause and Finish, stacked and nearly identical.</figcaption></div>
     </section>
 
     <section class="full-width">
-      <p class="kicker">Round 2 pilot</p>
-      <h2>Starting worked. Trust didn’t.</h2>
-      <p>A five-person simulated pilot of the test plan found that starting and seeing it was recording now worked. It broke where a recording could be lost: pausing for an interruption, finishing, and knowing it was saved. The problem had moved from “where do I tap?” to “can I trust it?”</p>
-      <ul class="checks">
-        <li><span class="tag ok">Pass</span> Starting a recording, and telling it’s recording at a glance</li>
-        <li><span class="tag">Fail</span> Pausing for an interruption: Finish got tapped instead (blocking)</li>
-        <li><span class="tag">Fail</span> Knowing the recording was saved (3 of 5 weren’t sure)</li>
-        <li><span class="tag">Fail</span> 4 of 5 wanted to fix something before the family saw it</li>
-      </ul>
-      <p class="note">Honest note: round 2 was a simulated pilot to stress-test the plan and the synthesis. Running it with five real recipe holders is the first next step.</p>
-    </section>
-
-    <section class="full-width">
-      <p class="kicker">Round 3 · the turn</p>
+      <p class="kicker">Round 3</p>
       <h2>Make losing a recording impossible, and look impossible.</h2>
-      <p>Pause became a big round button in the middle, with Finish a small pill in the corner. Finishing asks first, and the safe choice is the main button. “Saved” shows the whole time and comes first when she stops.</p>
+      <p>Pause became a big round button; Finish, a small pill in the corner. Finishing asks first, with the safe choice as the main button, and “Saved” is always visible.</p>
       <div class="quad">
         <figure><div class="phone"><img src="img/r3-recording.png" alt="Recording with a Saved chip and a big Pause button." loading="lazy" width="390" height="844"></div><figcaption>Always shows it’s saved</figcaption></figure>
         <figure><div class="phone"><img src="img/r3-paused.png" alt="Paused screen with ‘3:42 guardados’ and a big Seguir grabando button in the same spot." loading="lazy" width="390" height="844"></div><figcaption>Resume in the same spot</figcaption></figure>
@@ -81,7 +67,7 @@
       <div>
         <p class="kicker">What changed my thinking</p>
         <h2>“Never touch her words” was the wrong rule.</h2>
-        <p>My design rule was that the app never changes her words. But people wanted to fix amounts, spelling and step order themselves. The new rule: the app never changes her words, and only she can. Every line has “Corregir,” the original recording is always kept, and suggestions sit under their own line so they can’t be mistaken for edits.</p>
+        <p>Four of five wanted to fix their own recipe. The new rule: the app never changes her words, and only she can. Every line has “Corregir,” and the original recording is always kept. For grown kids who don’t read Spanish, English mode adds a labeled line under her words, never in place of them.</p>
       </div>
       <div class="media pair">
         <div class="phone"><img src="img/r3-review.png" alt="Review screen: ‘Esto es exactamente lo que usted dijo,’ each ingredient with a Corregir button, and a suggestion under its own line." loading="lazy" width="390" height="844"></div>
@@ -92,7 +78,7 @@
     <section class="cta">
       <p class="kicker">Next steps</p>
       <h2>Test round 3 with real recipe holders, and with their helpers.</h2>
-      <p>Next I’d run five moderated sessions with recipe holders aged 60+ against the same six failure signals, including sessions where a grandchild helps. If Pause and Finish stop getting confused and everyone knows it’s saved, the recording flow is done, and the next question is how the family cooks from it.</p>
+      <p>Five moderated sessions with recipe holders aged 60+, against the same six signals, including a grandchild helping. If recording passes, the next question is how the family cooks from it.</p>
       <div class="btns">
         <a class="btn primary" href="/">Try the prototype</a>
         <a class="btn" href="full.html">Read the full case study</a>

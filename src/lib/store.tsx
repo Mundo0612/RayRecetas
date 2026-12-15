@@ -61,6 +61,33 @@ function load(): Persisted {
     const raw = localStorage.getItem(STORAGE_KEY)
     if (!raw) return seed()
     const data = JSON.parse(raw) as Persisted
+    // Bring saved data up to date with new sample content, without touching
+    // anything she recorded or corrected: add sample recipes it doesn't have yet,
+    // and fill in English ingredient and step aids by id.
+    const seedEn = new Map<string, string | undefined>(
+      [...seedRecipes, recordedDraft].flatMap((r) => [...r.ingredients, ...r.steps]).map((i) => [i.id, i.en]),
+    )
+    seedRecipes.forEach((r) => {
+      if (!data.recipes.some((x) => x.id === r.id)) data.recipes.push(clone(r))
+    })
+    // The barbacoa de pavo first shipped credited to Mamá Lupe; it's Ray's recipe.
+    const barbacoa = data.recipes.find((r) => r.id === 'barbacoa-de-pavo')
+    const barbacoaSeed = seedRecipes.find((r) => r.id === 'barbacoa-de-pavo')
+    if (barbacoa && barbacoaSeed && barbacoa.from === 'Mamá Lupe') {
+      barbacoa.from = barbacoaSeed.from
+      barbacoa.intro = barbacoaSeed.intro
+    }
+    const seedReplyEn = new Map(
+      [...seedRecipes, recordedDraft].flatMap((r) => r.steps).map((s) => [s.id, s.mockReplyEn]),
+    )
+    data.recipes.forEach((r) => {
+      ;[...r.ingredients, ...r.steps].forEach((i) => {
+        if (!i.en && seedEn.get(i.id)) i.en = seedEn.get(i.id)
+      })
+      r.steps.forEach((s) => {
+        if (!s.mockReplyEn && seedReplyEn.get(s.id)) s.mockReplyEn = seedReplyEn.get(s.id)
+      })
+    })
     // A question still "waiting" when the page closed gets its reply now.
     data.recipes.forEach((r) =>
       r.steps.forEach((s) =>

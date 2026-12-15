@@ -1,6 +1,7 @@
 import { Icon } from '../components/Icon'
 import {
   Button,
+  EnglishAid,
   HerWords,
   IconButton,
   LangToggle,
@@ -58,6 +59,10 @@ export function RecipeDetail({ id }: { id: string }) {
                   <span className="mt-2.5 size-2 shrink-0 rounded-full bg-terracotta" aria-hidden="true" />
                   <div className="flex-1">
                     <p className="text-body text-ink">{ing.words}</p>
+                    {/* Cooking aid for kids who don't read Spanish: English mode only,
+                        labelled, under her words, never in place of them. Hidden once
+                        she corrects the line, so it can't contradict her. */}
+                    {!ing.original && <EnglishAid text={ing.en} />}
                     {ing.suggestion && <SuggestionChip suggestion={ing.suggestion} compact />}
                     {ing.unsure && <UnsureNotice holder={recipe.from} />}
                   </div>
