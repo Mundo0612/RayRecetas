@@ -1,6 +1,6 @@
 import { FAMILY_NAME } from '../data/recipes'
 import { Icon } from '../components/Icon'
-import { Button, LangToggle, PhotoPlaceholder, SectionLabel } from '../components/ui'
+import { Button, LangToggle, RecipePhoto, SectionLabel } from '../components/ui'
 import { useStore } from '../lib/store'
 
 export function Home() {
@@ -47,7 +47,7 @@ export function Home() {
                 onClick={() => go({ name: 'recipe', id: r.id })}
                 className="flex h-full w-full flex-col overflow-hidden rounded-card bg-paper text-left shadow-card transition-transform hover:-translate-y-0.5"
               >
-                <PhotoPlaceholder tone={r.tone} className="h-photo w-full" />
+                <RecipePhoto dish={r.dish} tone={r.tone} className="h-photo w-full" />
                 <span className="flex flex-1 flex-col gap-1 p-3">
                   <span className="font-display text-title font-semibold leading-tight text-ink">{r.dish}</span>
                   <span className="text-small font-bold text-terracotta-dark">{t.fromHolder(r.from)}</span>

@@ -391,7 +391,13 @@ const tones: Record<Tone, string> = {
   yellow: 'bg-yellow-soft text-terracotta-dark',
 }
 
-export function PhotoPlaceholder({ tone, className = '' }: { tone: Tone; className?: string }) {
+const photographedDishes = new Set(['fideo', 'picadillo', 'arroz-rojo', 'caldo-de-res', 'barbacoa-de-pavo', 'frijoles-a-la-charra'])
+
+export function RecipePhoto({ dish, tone, className = '' }: { dish: string; tone: Tone; className?: string }) {
+  const slug = dish.toLowerCase().trim().replace(/\s+/g, '-')
+  if (photographedDishes.has(slug)) {
+    return <img src={`/recipe-photos/${slug}.jpg`} alt="" className={`block object-cover ${className}`} />
+  }
   return (
     <div
       className={`relative flex items-center justify-center overflow-hidden ${tones[tone]} ${className}`}

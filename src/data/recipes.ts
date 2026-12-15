@@ -93,7 +93,7 @@ const s = (es: string, en: string, basedOn: string): Suggestion => ({
   status: 'pending',
 })
 
-export const FAMILY_NAME = 'Garza'
+export const FAMILY_NAME = 'Solis'
 
 export const recipes: Recipe[] = [
   {
