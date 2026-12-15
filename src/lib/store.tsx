@@ -70,12 +70,12 @@ function load(): Persisted {
     seedRecipes.forEach((r) => {
       if (!data.recipes.some((x) => x.id === r.id)) data.recipes.push(clone(r))
     })
-    // The barbacoa de pavo first shipped credited to Mamá Lupe; it's Ray's recipe.
-    const barbacoa = data.recipes.find((r) => r.id === 'barbacoa-de-pavo')
+    // The barbacoa de pavo first shipped as placeholder text (ingredient ids "b-i…").
+    // Swap in Ray's own recipe wherever that placeholder was saved.
+    const bIdx = data.recipes.findIndex((r) => r.id === 'barbacoa-de-pavo')
     const barbacoaSeed = seedRecipes.find((r) => r.id === 'barbacoa-de-pavo')
-    if (barbacoa && barbacoaSeed && barbacoa.from === 'Mamá Lupe') {
-      barbacoa.from = barbacoaSeed.from
-      barbacoa.intro = barbacoaSeed.intro
+    if (bIdx >= 0 && barbacoaSeed && data.recipes[bIdx].ingredients.some((i) => i.id.startsWith('b-i'))) {
+      data.recipes[bIdx] = clone(barbacoaSeed)
     }
     const seedReplyEn = new Map(
       [...seedRecipes, recordedDraft].flatMap((r) => r.steps).map((s) => [s.id, s.mockReplyEn]),
