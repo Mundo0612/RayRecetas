@@ -4,6 +4,7 @@
   never translated, corrected or cut short.
 */
 import type { Recipe, Tone } from '../data/recipes'
+import { dishPhotoUrl } from './photos'
 
 const C = {
   cream: '#fbf4e6',
@@ -30,6 +31,7 @@ export interface CardLabels {
   ingredients: string
   more: (n: number) => string
   footer: string
+  samplePhoto: string
 }
 
 const W = 1080
@@ -57,6 +59,23 @@ function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: numbe
   ctx.roundRect(x, y, w, h, r)
 }
 
+async function loadPhoto(url: string | null): Promise<HTMLImageElement | null> {
+  if (!url) return null
+  return new Promise((resolve) => {
+    const img = new Image()
+    const timer = window.setTimeout(() => resolve(null), 4000) // never block sharing on a slow photo
+    img.onload = () => {
+      window.clearTimeout(timer)
+      resolve(img)
+    }
+    img.onerror = () => {
+      window.clearTimeout(timer)
+      resolve(null)
+    }
+    img.src = url
+  })
+}
+
 export async function drawRecipeCard(recipe: Recipe, labels: CardLabels): Promise<Blob> {
   await Promise.all(
     [`600 92px ${DISPLAY}`, `400 40px ${SANS}`, `800 40px ${SANS}`].map((f) =>
@@ -74,7 +93,23 @@ export async function drawRecipeCard(recipe: Recipe, labels: CardLabels): Promis
   ctx.fillStyle = C.cream
   ctx.fillRect(0, 0, W, H)
 
-  // Photo area (placeholder pattern + pot, like the app)
+  // Photo area: the dish photo when there is one (cover-cropped), else the app's placeholder
+  const photo = await loadPhoto(dishPhotoUrl(recipe.dish))
+  if (photo) {
+    const bandH = 390
+    const scale = Math.max(W / photo.naturalWidth, bandH / photo.naturalHeight)
+    const sw = W / scale, sh = bandH / scale
+    const sx = (photo.naturalWidth - sw) / 2, sy = (photo.naturalHeight - sh) / 2
+    ctx.drawImage(photo, sx, sy, sw, sh, 0, 0, W, bandH)
+    // Honesty tag, like the app: the photos are AI-generated samples
+    ctx.font = `700 26px ${SANS}`
+    const tw = ctx.measureText(labels.samplePhoto).width
+    ctx.fillStyle = 'rgba(47, 34, 27, 0.72)'
+    roundRect(ctx, PAD - 10, 274, tw + 36, 44, 22)
+    ctx.fill()
+    ctx.fillStyle = C.paper
+    ctx.fillText(labels.samplePhoto, PAD + 8, 305)
+  } else {
   ctx.fillStyle = tone.bg
   ctx.fillRect(0, 0, W, 390)
   ctx.fillStyle = tone.fg
@@ -94,6 +129,7 @@ export async function drawRecipeCard(recipe: Recipe, labels: CardLabels): Promis
   ctx.lineJoin = 'round'
   ctx.stroke(new Path2D(POT))
   ctx.restore()
+  }
 
   // Sheet
   ctx.fillStyle = C.cream

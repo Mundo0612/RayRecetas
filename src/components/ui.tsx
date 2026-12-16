@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ButtonHTMLAttributes, type ReactNode } from 'react'
 import type { Suggestion, Tone } from '../data/recipes'
+import { dishPhotoUrl } from '../lib/photos'
 import { useStore, type FeedbackKind } from '../lib/store'
 import { Icon, type IconName } from './Icon'
 
@@ -391,7 +392,6 @@ const tones: Record<Tone, string> = {
   yellow: 'bg-yellow-soft text-terracotta-dark',
 }
 
-const photographedDishes = new Set(['fideo', 'picadillo', 'arroz-rojo', 'caldo-de-res', 'barbacoa-de-pavo', 'frijoles-a-la-charra'])
 
 /** Dish photos are AI-generated samples, so each one says so (prototype honesty). */
 export function RecipePhoto({
@@ -406,11 +406,11 @@ export function RecipePhoto({
   labelClassName?: string
 }) {
   const { t } = useStore()
-  const slug = dish.toLowerCase().trim().replace(/\s+/g, '-')
-  if (photographedDishes.has(slug)) {
+  const photo = dishPhotoUrl(dish)
+  if (photo) {
     return (
       <div className={`relative overflow-hidden ${className}`}>
-        <img src={`/recipe-photos/${slug}.jpg`} alt="" className="block size-full object-cover" />
+        <img src={photo} alt="" className="block size-full object-cover" />
         <span className={`absolute rounded-full bg-ink/70 px-2 py-0.5 text-caption font-bold text-paper ${labelClassName}`}>
           {t.samplePhoto}
         </span>

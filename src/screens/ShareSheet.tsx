@@ -26,6 +26,7 @@ export function ShareSheet({ recipe, onClose }: { recipe: Recipe; onClose: () =>
       ingredients: t.ingredients,
       more: t.moreIngredients,
       footer: t.familyCookbook(FAMILY_NAME),
+      samplePhoto: t.samplePhoto,
     }).then((b) => {
       if (!alive) return
       objectUrl = URL.createObjectURL(b)
