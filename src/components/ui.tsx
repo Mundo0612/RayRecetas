@@ -393,10 +393,29 @@ const tones: Record<Tone, string> = {
 
 const photographedDishes = new Set(['fideo', 'picadillo', 'arroz-rojo', 'caldo-de-res', 'barbacoa-de-pavo', 'frijoles-a-la-charra'])
 
-export function RecipePhoto({ dish, tone, className = '' }: { dish: string; tone: Tone; className?: string }) {
+/** Dish photos are AI-generated samples, so each one says so (prototype honesty). */
+export function RecipePhoto({
+  dish,
+  tone,
+  className = '',
+  labelClassName = 'bottom-2 left-2',
+}: {
+  dish: string
+  tone: Tone
+  className?: string
+  labelClassName?: string
+}) {
+  const { t } = useStore()
   const slug = dish.toLowerCase().trim().replace(/\s+/g, '-')
   if (photographedDishes.has(slug)) {
-    return <img src={`/recipe-photos/${slug}.jpg`} alt="" className={`block object-cover ${className}`} />
+    return (
+      <div className={`relative overflow-hidden ${className}`}>
+        <img src={`/recipe-photos/${slug}.jpg`} alt="" className="block size-full object-cover" />
+        <span className={`absolute rounded-full bg-ink/70 px-2 py-0.5 text-caption font-bold text-paper ${labelClassName}`}>
+          {t.samplePhoto}
+        </span>
+      </div>
+    )
   }
   return (
     <div

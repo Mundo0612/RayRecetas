@@ -24,7 +24,7 @@ export function RecipeDetail({ id }: { id: string }) {
     <div className="flex min-h-0 flex-1 flex-col">
       <div className="scrollbar-none flex-1 overflow-y-auto">
         <div className="relative">
-          <RecipePhoto dish={recipe.dish} tone={recipe.tone} className="h-hero w-full" />
+          <RecipePhoto dish={recipe.dish} tone={recipe.tone} className="h-hero w-full" labelClassName="bottom-9 left-4" />
           <div className="absolute inset-x-0 top-0 flex items-center justify-between p-3">
             <IconButton icon="back" label={t.back} onClick={back} className="bg-paper shadow-card" />
             <LangToggle />

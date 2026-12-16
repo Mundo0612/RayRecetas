@@ -28,4 +28,4 @@ A family cookbook where mom, tía, or abuela records her everyday dishes by talk
     - Screens never change on their own; she moves on with a tap.
     - Before she saves, show who will see the recipe (names with initials and "Cambiar") and "Solo su familia. No es público."
 
-Class prototype honesty: anything simulated says so. Recording always produces the sample recipe, so the tips screen and the review screen show `Feedback message / Info` "Receta de práctica." with a plain explanation. Automatic replies carry an "Respuesta de ejemplo" tag next to her name (Ask sheet and cook-mode notes).
+Class prototype honesty: anything simulated says so. Recording always produces the sample recipe, so the tips screen and the review screen show `Feedback message / Info` "Receta de práctica." with a plain explanation. Automatic replies carry an "Respuesta de ejemplo" tag next to her name (Ask sheet and cook-mode notes). Dish photos are AI-generated samples, so each carries a small "Foto de ejemplo" tag.
